@@ -10,12 +10,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "framer-motion": "^12.23.12",
-    "lucide-react": "^0.542.0",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.96.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-router-dom": "^7.8.2",
-    "swiper": "^11.2.10"
+    "react-toastify": "^11.2.0",
+    "swiper": "^14.5.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.36.0",
