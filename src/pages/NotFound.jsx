@@ -1,0 +1,17 @@
+import { Link } from 'react-router-dom'
+
+export default function NotFound() {
+  return (
+    <section className="mx-auto max-w-xl px-4 py-24 text-center">
+      <p className="text-6xl font-extrabold text-brand-200">404</p>
+      <h1 className="mt-3 text-2xl font-extrabold text-ink">Page not found</h1>
+      <p className="mt-2 text-sm text-slate-500">The page you are looking for does not exist or has moved.</p>
+      <Link
+        to="/"
+        className="mt-6 inline-block rounded-full bg-brand-600 px-7 py-3 text-sm font-bold text-white hover:bg-brand-700"
+      >
+        Back to Home
+      </Link>
+    </section>
+  )
+}
