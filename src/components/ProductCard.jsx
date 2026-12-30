@@ -22,7 +22,6 @@ export default function ProductCard({ product }) {
       <button
         onClick={() => addToCart(product)}
         className="flex items-center justify-center mb-3 w-full py-1 bg-secondary text-white cursor-pointer"
-        aria-label={`Add ${product.name} to cart`}
       >
         <ShoppingCart />
       </button>

@@ -1,20 +1,17 @@
-import { useState } from 'react'
 import { toast } from 'react-toastify'
 import { Mail } from 'lucide-react'
 import { assets } from '../assets/assets.js'
 
 export default function NewsLetter() {
-  const [email, setEmail] = useState('')
-
   const handleSubmit = (event) => {
     event.preventDefault()
     toast.success('Subscribed to our newsletter')
-    setEmail('')
+    event.target.reset()
   }
 
   return (
     <div className="bg-[#FFF4DF] py-12 rounded-md">
-      <div className="flex flex-col md:flex-row items-center justify-center gap-6 p-6">
+      <div className="flex flex-col md:flex-row items-center justify-center gap-6 p-6 ">
         <div>
           <img alt="" className="w-full md:w-1/2" src={assets.organic_fruits} />
         </div>
@@ -28,10 +25,8 @@ export default function NewsLetter() {
         >
           <input
             placeholder="Enter your email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
             className="w-full h-full pl-6 outline-none text-sm placeholder-gray-500"
-            required
+            required=""
             type="email"
           />
           <button

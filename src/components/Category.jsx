@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import { Autoplay, Pagination } from 'swiper/modules'
+import { Autoplay } from 'swiper/modules'
 import { categories } from '../assets/assets.js'
 import { useStore } from '../context/useStore.js'
 
@@ -32,9 +32,8 @@ export default function Category() {
       </div>
       <h2 className="mt-4 text-secondary font-extrabold text-3xl">Shop By Collection</h2>
       <Swiper
-        modules={[Autoplay, Pagination]}
+        modules={[Autoplay]}
         autoplay={{ delay: 3500, disableOnInteraction: false }}
-        pagination={{ clickable: true }}
         spaceBetween={20}
         breakpoints={{
           640: { slidesPerView: 3 },
@@ -46,7 +45,7 @@ export default function Category() {
           <SwiperSlide key={category._id}>
             <div
               onClick={() => handleSelect(category.name)}
-              className={`w-[130px] md:w-[150px] h-[170px] rounded-md ${colors[index % colors.length]} flex flex-col items-center justify-center cursor-pointer hover:scale-105 transition-all duration-300`}
+              className={`w-[130px] md:w-[150px] h-[170px]  rounded-md ${colors[index % colors.length]} flex flex-col items-center justify-center cursor-pointer hover:scale-105 transition-all duration-300`}
             >
               <img alt="" className="w-32 h-32" src={category.image} />
               <h3 className="text-lg font-semibold text-gray-800">{category.name}</h3>

@@ -29,7 +29,7 @@ export default function Footer() {
           <Link to="/">Payments</Link>
           <Link to="/">Shipping</Link>
           <Link to="/">Product returns</Link>
-          <Link to="/checkout">CheckOut</Link>
+          <Link to="/">CheckOut</Link>
         </div>
 
         <div className="flex flex-col gap-3 items-center text-white">
