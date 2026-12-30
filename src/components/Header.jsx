@@ -23,7 +23,7 @@ export default function Header() {
         <img alt="" className="w-42" src={assets.logo} />
       </Link>
 
-      <div className="hidden sm:flex items-center gap-8">
+      <div className="hidden xl:flex items-center gap-8 whitespace-nowrap">
         {links.map((link) => (
           <Link
             key={link.to}
@@ -62,7 +62,7 @@ export default function Header() {
         </button>
       </div>
 
-      <button aria-label="Menu" className="sm:hidden" onClick={() => setMenuOpen((open) => !open)}>
+      <button aria-label="Menu" className="xl:hidden" onClick={() => setMenuOpen((open) => !open)}>
         <svg width="21" height="15" viewBox="0 0 21 15" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="21" height="1.5" rx=".75" fill="#426287" />
           <rect x="8" y="6" width="13" height="1.5" rx=".75" fill="#426287" />
@@ -71,7 +71,7 @@ export default function Header() {
       </button>
 
       <div
-        className={`${menuOpen ? 'flex' : 'hidden'} absolute top-[60px] left-0 z-50 w-full bg-white shadow-md py-4 flex-col items-start gap-2 px-5 text-sm md:hidden`}
+        className={`${menuOpen ? 'flex' : 'hidden'} absolute top-full left-0 z-50 w-full bg-white shadow-md py-4 flex-col items-start gap-2 px-5 text-sm xl:hidden`}
       >
         {links.map((link) => (
           <Link

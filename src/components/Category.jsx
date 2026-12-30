@@ -34,12 +34,14 @@ export default function Category() {
       <Swiper
         modules={[Autoplay]}
         autoplay={{ delay: 3500, disableOnInteraction: false }}
-        spaceBetween={20}
+        slidesPerView={2}
+        spaceBetween={10}
         breakpoints={{
-          640: { slidesPerView: 3 },
-          1024: { slidesPerView: 5 },
+          640: { slidesPerView: 3, spaceBetween: 16 },
+          1024: { slidesPerView: 5, spaceBetween: 12 },
+          1280: { slidesPerView: 6, spaceBetween: 0 },
         }}
-        className="swiper swiper-horizontal w-full my-5 swiper-backface-hidden pb-10"
+        className="swiper swiper-horizontal w-full my-5 swiper-backface-hidden"
       >
         {categories.map((category, index) => (
           <SwiperSlide key={category._id}>

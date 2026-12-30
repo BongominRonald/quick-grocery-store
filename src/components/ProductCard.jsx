@@ -9,7 +9,7 @@ export default function ProductCard({ product }) {
   const { addToCart } = useStore()
 
   return (
-    <div className="w-[250px] h-[350px] rounded-xl bg-[#FAFAFA] p-[20px] hover:border hover:border-secondary hover:transform hover:scale-105 transition-all ease-in-out duration-300">
+    <div className="w-[250px] max-w-full h-[350px] rounded-xl bg-[#FAFAFA] p-[20px] hover:border hover:border-secondary hover:transform hover:scale-105 transition-all ease-in-out duration-300">
       <p>{product.weight}</p>
       <div
         className="cursor-pointer"

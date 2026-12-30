@@ -53,7 +53,7 @@ export default function Hero() {
                 <h1 className="max-w-2xl text-3xl md:text-5xl font-extrabold text-center capitalize">
                   {slide.title}
                 </h1>
-                <div className="flex gap-5 mt-10">
+                <div className="flex flex-wrap justify-center gap-5 mt-10">
                   {slide.buttons.map((button) => (
                     <button
                       key={button.label}
