@@ -1,138 +1,65 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react'
-import { formatPrice } from '../data/catalog.js'
-import { useShop } from '../context/useShop.js'
-import ProductVisual from '../components/ProductVisual.jsx'
+import { Minus, Plus, Trash2 } from 'lucide-react'
+import { useStore } from '../context/useStore.js'
 
 export default function Cart() {
-  const { cart, subtotal, updateQuantity, removeFromCart, clearCart } = useShop()
-  const delivery = subtotal >= 40 || subtotal === 0 ? 0 : 4.99
-  const total = subtotal + delivery
+  const { cart, subtotal, updateQuantity, removeFromCart } = useStore()
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10">
-      <p className="text-xs font-bold uppercase tracking-widest text-brand-600">Your Basket</p>
-      <h1 className="mt-1 text-3xl font-extrabold text-ink sm:text-4xl">Shopping Cart</h1>
-
+    <div className="py-12">
+      <h1 className="text-secondary font-extrabold text-3xl">My Cart</h1>
       {cart.length === 0 ? (
-        <div className="mt-8 flex flex-col items-center rounded-3xl border border-brand-100 bg-white py-16 text-center">
-          <ProductVisual
-            icon="ShoppingBasket"
-            tint="from-brand-50 to-emerald-50"
-            className="h-28 w-28 rounded-full [&_svg]:h-12 [&_svg]:w-12"
-          />
-          <p className="mt-5 text-lg font-bold text-ink">Your cart is empty</p>
-          <p className="mt-1 text-sm text-slate-500">Looks like you have not picked any fresh items yet.</p>
-          <Link
-            to="/products"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-bold text-white hover:bg-brand-700"
-          >
-            Browse Products <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
+        <p className="text-center text-lg py-20 text-gray-500">Your cart is empty.</p>
       ) : (
-        <div className="mt-8 grid gap-6 lg:grid-cols-3">
-          <div className="space-y-4 lg:col-span-2">
-            <div className="flex items-center justify-between">
-              <p className="text-sm font-semibold text-slate-600">{cart.length} items in your cart</p>
-              <button
-                type="button"
-                onClick={clearCart}
-                className="text-xs font-semibold text-rose-500 hover:text-rose-700"
-              >
-                Clear Cart
-              </button>
-            </div>
+        <div className="flex flex-col lg:flex-row gap-10 mt-8">
+          <div className="flex-1 divide-y divide-gray-200">
             {cart.map((item) => (
-              <div
-                key={item.id}
-                className="flex flex-wrap items-center gap-4 rounded-2xl border border-brand-100 bg-white p-4 shadow-sm sm:flex-nowrap"
-              >
-                <ProductVisual
-                  icon={item.icon}
-                  tint={item.tint}
-                  className="h-20 w-20 shrink-0 rounded-xl [&_svg]:h-9 [&_svg]:w-9"
-                />
-                <div className="min-w-0 flex-1">
-                  <Link to={`/product/${item.id}`} className="text-base font-bold text-ink hover:text-brand-700">
-                    {item.name}
-                  </Link>
-                  <p className="text-xs text-slate-500">{item.unit}</p>
-                  <p className="mt-1 text-sm font-extrabold text-brand-700">
-                    {formatPrice(item.price * item.quantity)}
-                  </p>
+              <div key={item._id} className="flex items-center gap-5 py-5">
+                <img alt="" className="w-24 h-24 object-contain bg-[#FAFAFA] rounded-xl p-2" src={item.images[0]} />
+                <div className="flex-1">
+                  <p className="text-secondary text-sm">{item.category}</p>
+                  <h2 className="text-lg font-semibold text-gray-800">{item.name}</h2>
+                  <p className="text-sm text-gray-500">$ {item.offerPrice} / {item.weight}</p>
                 </div>
-                <div className="flex items-center gap-3">
-                  <div className="flex items-center gap-2 rounded-full border border-brand-100 bg-cream px-2 py-1">
-                    <button
-                      type="button"
-                      onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                      className="rounded-full p-1.5 text-brand-700 hover:bg-brand-100"
-                      aria-label="Decrease quantity"
-                    >
-                      <Minus className="h-3.5 w-3.5" />
-                    </button>
-                    <span className="min-w-5 text-center text-sm font-bold">{item.quantity}</span>
-                    <button
-                      type="button"
-                      onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                      className="rounded-full p-1.5 text-brand-700 hover:bg-brand-100"
-                      aria-label="Increase quantity"
-                    >
-                      <Plus className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => removeFromCart(item.id)}
-                    className="rounded-full p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-500"
-                    aria-label={`Remove ${item.name}`}
-                  >
-                    <Trash2 className="h-4 w-4" />
+                <div className="flex items-center border border-gray-300 rounded-full">
+                  <button onClick={() => updateQuantity(item._id, -1)} className="px-3 py-1.5" aria-label="Decrease quantity">
+                    <Minus className="w-4 h-4" />
+                  </button>
+                  <span className="px-3 font-semibold">{item.quantity}</span>
+                  <button onClick={() => updateQuantity(item._id, 1)} className="px-3 py-1.5" aria-label="Increase quantity">
+                    <Plus className="w-4 h-4" />
                   </button>
                 </div>
+                <p className="font-semibold w-20 text-right">$ {(item.offerPrice * item.quantity).toFixed(2)}</p>
+                <button onClick={() => removeFromCart(item._id)} className="text-red-500 hover:text-red-700" aria-label="Remove item">
+                  <Trash2 className="w-5 h-5" />
+                </button>
               </div>
             ))}
           </div>
-
-          <aside className="h-fit rounded-2xl border border-brand-100 bg-white p-6 shadow-sm lg:sticky lg:top-36">
-            <h2 className="flex items-center gap-2 text-lg font-extrabold text-ink">
-              <ShoppingBag className="h-5 w-5 text-brand-600" /> Order Summary
-            </h2>
-            <dl className="mt-5 space-y-3 border-b border-brand-100 pb-5 text-sm">
-              <div className="flex justify-between">
-                <dt className="text-slate-500">Subtotal</dt>
-                <dd className="font-semibold">{formatPrice(subtotal)}</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-slate-500">Delivery</dt>
-                <dd className="font-semibold">{delivery === 0 ? 'Free' : formatPrice(delivery)}</dd>
-              </div>
-            </dl>
-            <div className="mt-4 flex items-center justify-between">
-              <span className="font-bold text-ink">Total</span>
-              <span className="text-2xl font-extrabold text-brand-700">{formatPrice(total)}</span>
+          <div className="lg:w-96 h-fit bg-[#FFF4DF] p-6 rounded-2xl">
+            <h2 className="text-2xl font-bold">Cart Totals</h2>
+            <div className="flex justify-between mt-6 text-lg">
+              <span>Subtotal</span>
+              <span>$ {subtotal.toFixed(2)}</span>
             </div>
-            {subtotal < 40 && (
-              <p className="mt-3 rounded-xl bg-brand-50 px-3 py-2 text-xs text-brand-800">
-                Add {formatPrice(40 - subtotal)} more to get free delivery.
-              </p>
-            )}
+            <div className="flex justify-between mt-3 text-lg">
+              <span>Delivery Fee</span>
+              <span>Free</span>
+            </div>
+            <div className="flex justify-between mt-4 pt-4 border-t border-gray-300 text-xl font-bold">
+              <span>Total</span>
+              <span className="text-secondary">$ {subtotal.toFixed(2)}</span>
+            </div>
             <Link
               to="/checkout"
-              className="mt-6 block rounded-full bg-brand-600 py-3.5 text-center text-sm font-bold text-white transition hover:bg-brand-700"
+              className="block text-center mt-6 py-3 bg-primary text-white rounded-full hover:bg-secondary transition-all duration-300"
             >
-              Proceed to Checkout
+              PROCEED TO CHECKOUT
             </Link>
-            <Link
-              to="/products"
-              className="mt-3 block text-center text-xs font-semibold text-brand-700 hover:text-brand-900"
-            >
-              Continue Shopping
-            </Link>
-          </aside>
+          </div>
         </div>
       )}
-    </section>
+    </div>
   )
 }

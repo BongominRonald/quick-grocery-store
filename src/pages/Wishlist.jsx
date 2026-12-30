@@ -1,32 +1,48 @@
 import { Link } from 'react-router-dom'
-import { Heart } from 'lucide-react'
-import { useShop } from '../context/useShop.js'
-import ProductCard from '../components/ProductCard.jsx'
+import { Trash2 } from 'lucide-react'
+import { useStore } from '../context/useStore.js'
 
 export default function Wishlist() {
-  const { wishlist } = useShop()
+  const { wishlist, toggleWishlist, addToCart } = useStore()
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10">
-      <p className="text-xs font-bold uppercase tracking-widest text-brand-600">Saved Items</p>
-      <h1 className="mt-1 text-3xl font-extrabold text-ink sm:text-4xl">My Wishlist</h1>
+    <div className="py-12">
+      <div className="flex items-center">
+        <h2 className="max-w-lg text-lg font-medium">Saved Items</h2>
+        <div className="ml-1 w-20 flex border-b border-secondary border-2" />
+      </div>
+      <h1 className="mt-4 text-secondary font-extrabold text-3xl">My Wishlist</h1>
 
       {wishlist.length === 0 ? (
-        <div className="mt-8 flex flex-col items-center rounded-3xl border border-brand-100 bg-white py-16 text-center">
-          <Heart className="h-14 w-14 text-brand-200" />
-          <p className="mt-4 text-lg font-bold text-ink">No saved items yet</p>
-          <p className="mt-1 text-sm text-slate-500">Tap the heart on any product to keep it here.</p>
-          <Link to="/products" className="mt-6 rounded-full bg-brand-600 px-6 py-3 text-sm font-bold text-white hover:bg-brand-700">
-            Explore Products
-          </Link>
-        </div>
+        <p className="text-center py-20 text-lg text-gray-500">Your wishlist is empty.</p>
       ) : (
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {wishlist.map((product) => (
-            <ProductCard key={product.id} product={product} />
+        <div className="mt-8 divide-y divide-gray-200">
+          {wishlist.map((item) => (
+            <div key={item._id} className="flex items-center gap-5 py-5">
+              <img alt="" className="w-24 h-24 object-contain bg-[#FAFAFA] rounded-xl p-2" src={item.images[0]} />
+              <div className="flex-1">
+                <p className="text-secondary text-sm">{item.category}</p>
+                <Link to={`/product/${item._id}`} className="text-lg font-semibold text-gray-800 hover:text-secondary">
+                  {item.name}
+                </Link>
+                <p className="text-sm font-semibold">$ {item.offerPrice}</p>
+              </div>
+              <button
+                onClick={() => {
+                  addToCart(item)
+                  toggleWishlist(item)
+                }}
+                className="px-6 py-2 bg-primary text-white rounded-full hover:bg-secondary transition-all duration-300"
+              >
+                Add to Cart
+              </button>
+              <button onClick={() => toggleWishlist(item)} className="text-red-500" aria-label="Remove from wishlist">
+                <Trash2 className="w-5 h-5" />
+              </button>
+            </div>
           ))}
         </div>
       )}
-    </section>
+    </div>
   )
 }
