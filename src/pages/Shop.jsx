@@ -24,36 +24,40 @@ export default function Shop() {
         <h2 className="max-w-lg text-lg font-medium">Explore Our Store</h2>
         <div className="ml-1 w-20 flex border-b border-secondary border-2" />
       </div>
-      <h1 className="mt-4 text-secondary font-extrabold text-3xl">Shop All Products</h1>
+      <h1 className="mt-4 text-secondary font-extrabold text-3xl">Explore All Products</h1>
 
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 my-8">
-        <div className="flex items-center border gap-2 bg-white border-gray-500/30 h-12 max-w-md w-full rounded-full overflow-hidden">
-          <input
-            value={searchQuery}
-            onChange={(event) => setSearchQuery(event.target.value)}
-            placeholder="Search products..."
-            className="w-full h-full pl-6 outline-none text-sm placeholder-gray-500"
-            type="search"
-          />
-          <button className="bg-secondary text-white h-10 px-6 rounded-full mr-1 flex items-center gap-1">
-            <Search className="w-4 h-4" /> Search
+      <div className="flex items-center border gap-2 bg-white border-gray-500/30 h-12 max-w-md w-full rounded-full overflow-hidden my-8">
+        <input
+          value={searchQuery}
+          onChange={(event) => setSearchQuery(event.target.value)}
+          placeholder="Search products..."
+          className="w-full h-full pl-6 outline-none text-sm placeholder-gray-500"
+          type="search"
+        />
+        <button className="bg-primary text-white h-10 px-6 rounded-full mr-1 flex items-center gap-1">
+          <Search className="w-4 h-4" /> SEARCH
+        </button>
+      </div>
+
+      <div className="flex flex-wrap gap-3 my-8">
+        {[{ name: 'All', image: null }, ...categories].map((category) => (
+          <button
+            key={category.name}
+            onClick={() => setSelectedCategory(category.name)}
+            className={`flex flex-col items-center gap-1 p-2 rounded-lg border-2 transition-all ${
+              selectedCategory === category.name
+                ? 'border-secondary bg-brand-50'
+                : 'border-transparent hover:border-primary'
+            }`}
+          >
+            {category.image ? (
+              <img alt="" className="w-16 h-16 object-contain" src={category.image} />
+            ) : (
+              <span className="w-16 h-16 flex items-center justify-center text-2xl font-bold text-secondary">All</span>
+            )}
+            <span className="text-xs font-semibold text-gray-800">{category.name}</span>
           </button>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {['All', ...categories.map((category) => category.name)].map((name) => (
-            <button
-              key={name}
-              onClick={() => setSelectedCategory(name)}
-              className={`px-4 py-2 rounded-full text-sm transition-all ${
-                selectedCategory === name
-                  ? 'bg-primary text-white'
-                  : 'bg-white border border-primary text-gray-700 hover:bg-secondary hover:text-white'
-              }`}
-            >
-              {name}
-            </button>
-          ))}
-        </div>
+        ))}
       </div>
 
       {visible.length === 0 ? (
