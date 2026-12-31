@@ -5,18 +5,17 @@ import { assets } from '../assets/assets.js'
 export default function Footer() {
   return (
     <div
-      className="py-24 my-12 bg-[#155136]"
-      style={{ backgroundImage: `url(${assets.footer_img})` }}
+      className="py-24 my-12 bg-[#D8E7C7]"
     >
       <div className="flex flex-wrap justify-center items-center gap-10">
         <div className="flex flex-col items-center gap-3">
           <img alt="" className="w-32 h-32" src={assets.logo} />
-          <h3 className="text-white max-w-lg text-center px-4">
+          <h3 className="text-gray-800 max-w-lg text-center px-4">
             Aliquet eget sit amet tellus cras adipiscing enim eu turpis. Hac habitasse platea dictumst quisque.
           </h3>
         </div>
 
-        <div className="flex flex-col gap-3 items-center text-white">
+        <div className="flex flex-col gap-3 items-center text-gray-800">
           <h1 className="text-2xl font-semibold">Useful Pages</h1>
           <Link to="/">Home</Link>
           <Link to="/shop">Shop</Link>
@@ -24,7 +23,7 @@ export default function Footer() {
           <Link to="/contact">Contact</Link>
         </div>
 
-        <div className="flex flex-col gap-3 items-center text-white">
+        <div className="flex flex-col gap-3 items-center text-gray-800">
           <h1 className="text-2xl font-semibold">Help Center</h1>
           <Link to="/">Payments</Link>
           <Link to="/">Shipping</Link>
@@ -32,7 +31,7 @@ export default function Footer() {
           <Link to="/">CheckOut</Link>
         </div>
 
-        <div className="flex flex-col gap-3 items-center text-white">
+        <div className="flex flex-col gap-3 items-center text-gray-800">
           <h1 className="text-2xl font-semibold">Contacts</h1>
           <div className="flex items-center gap-2">
             <Mail /> 3Ft7T@example.com
@@ -52,7 +51,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 items-center text-white">
+        <div className="flex flex-col gap-3 items-center text-gray-800">
           <h1 className="text-2xl font-semibold">Download App</h1>
           <div className="flex items-center gap-2">
             <img alt="" src={assets.app_store} />
